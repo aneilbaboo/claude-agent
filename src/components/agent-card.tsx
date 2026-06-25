@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ShareDialog } from "./share-dialog";
 
 interface AgentCardProps {
   agent: {
@@ -16,6 +17,7 @@ interface AgentCardProps {
 export function AgentCard({ agent }: AgentCardProps) {
   const router = useRouter();
   const [showDelete, setShowDelete] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   async function handleDelete() {
@@ -57,12 +59,25 @@ export function AgentCard({ agent }: AgentCardProps) {
           Edit
         </Link>
         <button
+          onClick={() => setShowShare(true)}
+          className="rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+        >
+          Share
+        </button>
+        <button
           onClick={() => setShowDelete(true)}
           className="rounded-md border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
         >
           Delete
         </button>
       </div>
+
+      <ShareDialog
+        agentId={agent.id}
+        agentName={agent.name}
+        open={showShare}
+        onClose={() => setShowShare(false)}
+      />
 
       {showDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
